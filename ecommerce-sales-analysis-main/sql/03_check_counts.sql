@@ -1,5 +1,4 @@
--- 03_check_counts.sql
--- Row counts and date range after loading.
+-- quick check that everything loaded
 
 SELECT 'customers'            AS table_name, COUNT(*) AS row_count FROM customers
 UNION ALL SELECT 'sellers',              COUNT(*) FROM sellers
@@ -12,7 +11,7 @@ UNION ALL SELECT 'reviews',              COUNT(*) FROM reviews
 UNION ALL SELECT 'geolocation',          COUNT(*) FROM geolocation
 ORDER BY table_name;
 
--- The date range the data covers
+-- date range
 SELECT MIN(order_purchase_timestamp) AS first_order,
        MAX(order_purchase_timestamp) AS last_order
 FROM orders;
