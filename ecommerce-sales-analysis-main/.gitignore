@@ -1,0 +1,8 @@
+# Data files are large and can be rebuilt from Kaggle with setup.ps1 and the sql/ scripts.
+# (The dataset is CC BY-NC-SA 4.0: sharing is allowed with credit, non-commercially.)
+data/raw/
+data/processed/
+*.zip
+~$*.xlsx
+.env
+notes/

@@ -1,0 +1,125 @@
+﻿
+== Q1a: Monthly orders, revenue and month-on-month growth ==
+  month  | orders | revenue | avg_order_value | revenue_growth_pct 
+---------+--------+---------+-----------------+--------------------
+ 2017-01 |    750 |  111798 |          149.06 |                   
+ 2017-02 |   1653 |  234223 |          141.70 |              109.5
+ 2017-03 |   2546 |  359199 |          141.08 |               53.4
+ 2017-04 |   2303 |  340670 |          147.92 |               -5.2
+ 2017-05 |   3545 |  489159 |          137.99 |               43.6
+ 2017-06 |   3135 |  421923 |          134.58 |              -13.7
+ 2017-07 |   3872 |  481605 |          124.38 |               14.1
+ 2017-08 |   4193 |  554700 |          132.29 |               15.2
+ 2017-09 |   4150 |  607400 |          146.36 |                9.5
+ 2017-10 |   4478 |  648248 |          144.76 |                6.7
+ 2017-11 |   7288 |  987648 |          135.52 |               52.4
+ 2017-12 |   5513 |  726033 |          131.69 |              -26.5
+ 2018-01 |   7069 |  924645 |          130.80 |               27.4
+ 2018-02 |   6555 |  826437 |          126.08 |              -10.6
+ 2018-03 |   7003 |  953356 |          136.14 |               15.4
+ 2018-04 |   6798 |  973534 |          143.21 |                2.1
+ 2018-05 |   6749 |  977545 |          144.84 |                0.4
+ 2018-06 |   6096 |  855592 |          140.35 |              -12.5
+ 2018-07 |   6156 |  867486 |          140.92 |                1.4
+ 2018-08 |   6351 |  838577 |          132.04 |               -3.3
+
+
+== Q1b: Same 8 months, year on year (Jan-Aug 2017 vs Jan-Aug 2018) ==
+ year | orders | revenue | avg_order_value 
+------+--------+---------+-----------------
+ 2017 |  21997 | 2993277 |          136.08
+ 2018 |  52777 | 7217172 |          136.75
+
+
+== Q2: Top 10 product categories by revenue ==
+ rank |       category        | orders | revenue | pct_of_revenue | cumulative_pct | avg_item_price 
+------+-----------------------+--------+---------+----------------+----------------+----------------
+    1 | health_beauty         |   8610 | 1229558 |            9.3 |            9.3 |         130.50
+    2 | watches_gifts         |   5489 | 1163188 |            8.8 |           18.2 |         198.73
+    3 | bed_bath_table        |   9267 | 1022956 |            7.8 |           25.9 |          93.46
+    4 | sports_leisure        |   7512 |  952661 |            7.2 |           33.1 |         113.24
+    5 | computers_accessories |   6517 |  887945 |            6.7 |           39.9 |         116.36
+    6 | furniture_decor       |   6258 |  706237 |            5.4 |           45.2 |          87.24
+    7 | housewares            |   5734 |  614342 |            4.7 |           49.9 |          90.57
+    8 | cool_stuff            |   3552 |  609158 |            4.6 |           54.5 |         164.15
+    9 | auto                  |   3801 |  577721 |            4.4 |           58.9 |         139.85
+   10 | garden_tools          |   3443 |  469135 |            3.6 |           62.5 |         110.05
+
+
+== Q3a: Do late deliveries get worse reviews? ==
+     delivery     | orders | avg_review | pct_1_star | pct_5_star 
+------------------+--------+------------+------------+------------
+ On time or early |  89182 |       4.29 |        6.6 |       62.3
+ Late             |   6378 |       2.27 |       53.8 |       16.5
+
+
+== Q3b: The later the delivery, the lower the score? (days vs promised date) ==
+  delivery_vs_promise   | orders | avg_review | pct_1_star 
+------------------------+--------+------------+------------
+ 1. 8+ days early       |  70673 |       4.32 |        6.5
+ 2. 1-7 days early      |  17229 |       4.20 |        7.1
+ 3. On the promised day |   1280 |       4.03 |        8.5
+ 4. 1-3 days late       |   1851 |       3.29 |       25.1
+ 5. 4-7 days late       |   1748 |       2.10 |       58.6
+ 6. 8-14 days late      |   1446 |       1.67 |       70.6
+ 7. 15+ days late       |   1333 |       1.72 |       68.9
+
+
+== Q4a: What share of customers buy again? ==
+ customers | repeat_customers | repeat_pct | pct_revenue_from_repeat 
+-----------+------------------+------------+-------------------------
+     93096 |             2789 |        3.0 |                     5.5
+
+
+   ...how many orders each customer placed
+ orders_per_customer | customers |  pct  
+---------------------+-----------+-------
+ 1                   |     90307 | 97.00
+ 2                   |      2562 |  2.75
+ 3                   |       180 |  0.19
+ 4+                  |        47 |  0.05
+
+
+== Q5: Sales and delivery by customer state (top 10 by revenue, then the 5 slowest) ==
+ state | orders | revenue | pct_of_revenue | median_days | pct_late | avg_review 
+-------+--------+---------+----------------+-------------+----------+------------
+ SP    |  40399 | 5054517 |           38.4 |         7.2 |      4.5 |       4.25
+ RJ    |  12310 | 1751434 |           13.3 |        12.0 |     12.1 |       3.97
+ MG    |  11319 | 1548207 |           11.7 |        10.3 |      4.6 |       4.19
+ RS    |   5327 |  726195 |            5.5 |        13.2 |      6.1 |       4.19
+ PR    |   4903 |  664048 |            5.0 |        10.4 |      4.1 |       4.24
+ SC    |   3537 |  504774 |            3.8 |        13.0 |      8.2 |       4.13
+ BA    |   3253 |  493339 |            3.7 |        16.9 |     12.2 |       3.93
+ DF    |   2074 |  295455 |            2.2 |        11.4 |      5.7 |       4.13
+ GO    |   1950 |  281932 |            2.1 |        13.9 |      6.6 |       4.10
+ ES    |   1992 |  267784 |            2.0 |        13.6 |     10.7 |       4.08
+
+
+   ...the 5 slowest states (median delivery days)
+ state | orders | median_days | pct_late | avg_review 
+-------+--------+-------------+----------+------------
+ AM    |    145 |        25.9 |      2.8 |       4.24
+ RR    |     40 |        25.2 |     12.5 |       3.90
+ AP    |     67 |        24.3 |      3.0 |       4.24
+ AL    |    396 |        22.3 |     21.5 |       3.85
+ PA    |    942 |        21.1 |     11.3 |       3.91
+
+
+== Q6a: How do customers pay? ==
+ payment_type | orders | pct_of_orders | amount_paid | pct_of_amount 
+--------------+--------+---------------+-------------+---------------
+ credit_card  |  74088 |          77.0 |    12062076 |          78.5
+ boleto       |  19140 |          19.9 |     2762301 |          18.0
+ voucher      |   3670 |           3.8 |      342295 |           2.2
+ debit_card   |   1482 |           1.5 |      207825 |           1.4
+
+
+   ...credit card instalments: do bigger purchases get split into more payments?
+     instalments     | payments | pct  | avg_payment 
+---------------------+----------+------+-------------
+ 1. Paid in full     |    24710 | 33.2 |       95.63
+ 2. 2-3 instalments  |    22178 | 29.8 |      133.63
+ 3. 4-6 instalments  |    15734 | 21.2 |      180.49
+ 4. 7-10 instalments |    11418 | 15.4 |      330.82
+ 5. 11+ instalments  |      329 |  0.4 |      359.40
+

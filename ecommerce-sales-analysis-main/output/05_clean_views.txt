@@ -1,0 +1,27 @@
+﻿CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+
+== VERIFY 1: Row counts (v_orders should equal orders; v_reviews = orders reviewed) ==
+ v_orders | v_items | v_reviews 
+----------+---------+-----------
+    99441 |  112650 |     98673
+
+
+== VERIFY 2: How many orders each analysis can use ==
+ all_orders | in_window | delivered_in_window | delivered_with_review_in_window 
+------------+-----------+---------------------+---------------------------------
+      99441 |     99092 |               96203 |                           95560
+
+
+== VERIFY 3: Delivery times look sensible? (days) ==
+ fastest | median | average | slowest | pct_late 
+---------+--------+---------+---------+----------
+     0.5 |   10.2 |    12.5 |   209.6 |      6.8
+
+
+== VERIFY 4: Categories after cleaning ==
+ categories | items_unknown_category 
+------------+------------------------
+         74 |                   1603
+

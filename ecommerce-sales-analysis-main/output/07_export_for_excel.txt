@@ -1,0 +1,10 @@
+﻿CREATE VIEW
+
+== CHECK: each order counted exactly once, and totals match Step 3 ==
+ rows_items | distinct_orders | orders_counted | total_revenue | avg_review | pct_late 
+------------+-----------------+----------------+---------------+------------+----------
+     109872 |           96203 |          96203 |      13179778 |       4.16 |      6.8
+
+
+== Export ==
+COPY 109872
