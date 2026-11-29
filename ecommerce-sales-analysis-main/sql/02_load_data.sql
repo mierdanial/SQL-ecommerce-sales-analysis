@@ -1,9 +1,8 @@
--- 02_load_data.sql
--- Load the Kaggle CSVs. Run from the project root:
---   psql -d olist -f sql/02_load_data.sql
--- Parent tables first so the foreign keys check out.
+-- load the csv files from kaggle
+-- run from the project folder: psql -d olist -f sql/02_load_data.sql
+-- load order matters because of the foreign keys
 
-SET client_encoding = 'UTF8';   -- city names and reviews contain Portuguese accents
+SET client_encoding = 'UTF8';  -- some names have portuguese accents
 
 \copy customers            FROM 'data/raw/olist_customers_dataset.csv'      WITH (FORMAT csv, HEADER true)
 \copy sellers              FROM 'data/raw/olist_sellers_dataset.csv'        WITH (FORMAT csv, HEADER true)
