@@ -1,21 +1,13 @@
--- 01_create_tables.sql
--- Schema for the Olist Brazilian e-commerce dataset (9 tables).
---
--- Relationships:
---   customers --< orders --< order_items >-- products >-- category_translation
---                   |            |
---                   |            +-- sellers
---                   +--< payments
---                   +--< reviews
---   geolocation links to customers and sellers by zip code prefix (no key; it has duplicates).
+-- create tables for the olist dataset
+-- tables link through order_id, customer_id, product_id and seller_id
 
 DROP TABLE IF EXISTS reviews, payments, order_items, orders, customers,
                      products, sellers, category_translation, geolocation CASCADE;
 
 CREATE TABLE customers (
-    customer_id              TEXT PRIMARY KEY,   -- one per order (a new id each time)
-    customer_unique_id       TEXT NOT NULL,      -- the real person; use this for repeat customers
-    customer_zip_code_prefix TEXT,               -- TEXT keeps leading zeros like '01001'
+    customer_id              TEXT PRIMARY KEY,  -- new id for every order
+    customer_unique_id       TEXT NOT NULL,     -- the actual customer
+    customer_zip_code_prefix TEXT,              -- text so leading zeros aren't lost
     customer_city            TEXT,
     customer_state           CHAR(2)
 );
@@ -28,14 +20,14 @@ CREATE TABLE sellers (
 );
 
 CREATE TABLE category_translation (
-    product_category_name         TEXT PRIMARY KEY,  -- Portuguese
+    product_category_name         TEXT PRIMARY KEY,
     product_category_name_english TEXT
 );
 
 CREATE TABLE products (
     product_id                 TEXT PRIMARY KEY,
-    product_category_name      TEXT,             -- no foreign key: 2 categories are missing from the translation table
-    product_name_lenght        INT,              -- (sic) spelling is from the original dataset
+    product_category_name      TEXT,  -- no FK, a couple of categories aren't in the translation table
+    product_name_lenght        INT,   -- misspelled in the original data
     product_description_lenght INT,
     product_photos_qty         INT,
     product_weight_g           INT,
@@ -57,7 +49,7 @@ CREATE TABLE orders (
 
 CREATE TABLE order_items (
     order_id            TEXT NOT NULL REFERENCES orders (order_id),
-    order_item_id       INT  NOT NULL,           -- 1, 2, 3... for each item in the same order
+    order_item_id       INT  NOT NULL,
     product_id          TEXT NOT NULL REFERENCES products (product_id),
     seller_id           TEXT NOT NULL REFERENCES sellers (seller_id),
     shipping_limit_date TIMESTAMP,
@@ -68,15 +60,16 @@ CREATE TABLE order_items (
 
 CREATE TABLE payments (
     order_id             TEXT NOT NULL REFERENCES orders (order_id),
-    payment_sequential   INT  NOT NULL,          -- an order can be paid in several parts
+    payment_sequential   INT  NOT NULL,
     payment_type         TEXT,
     payment_installments INT,
     payment_value        NUMERIC(10, 2),
     PRIMARY KEY (order_id, payment_sequential)
 );
 
+-- review_id has duplicates in the raw data, so no primary key here
 CREATE TABLE reviews (
-    review_id               TEXT NOT NULL,       -- not unique in the raw data, so no primary key
+    review_id               TEXT NOT NULL,
     order_id                TEXT NOT NULL REFERENCES orders (order_id),
     review_score            INT CHECK (review_score BETWEEN 1 AND 5),
     review_comment_title    TEXT,
@@ -85,6 +78,7 @@ CREATE TABLE reviews (
     review_answer_timestamp TIMESTAMP
 );
 
+-- zip codes repeat here, so no key
 CREATE TABLE geolocation (
     geolocation_zip_code_prefix TEXT,
     geolocation_lat             NUMERIC(18, 15),
